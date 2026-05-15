@@ -118,7 +118,7 @@ class LoginForm(AuthenticationForm):
     )
 
     error_messages = {
-        'invalid_login': 'Привет Марс',
+        'invalid_login': 'Неверный логин или пароль',
         'inactive': 'Учётная запись деактивирована. Подтвердите сначала свою почту'
     }
 

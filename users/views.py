@@ -1,4 +1,3 @@
-from django.contrib.auth.decorators import login_not_required
 from django.shortcuts import render, redirect
 from django.contrib.auth import login
 
@@ -12,7 +11,7 @@ def register_view(request):
         if form.is_valid():
             user = form.save()
             login(request, user)
-            return redirect('applications')
+            return redirect('home')
 
     else:
         form = RegisterForm()
