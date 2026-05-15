@@ -96,6 +96,7 @@ class RegisterForm(UserCreationForm):
 
     def save(self, commit=True):
         user = super().save(commit=False)
+        user.full_name = self.cleaned_data.get('full_name')
         user.first_name = self.cleaned_data.get('full_name')
         user.email = self.cleaned_data.get('email')
         user.phone = self.cleaned_data.get('phone')
@@ -109,7 +110,7 @@ class RegisterForm(UserCreationForm):
 class LoginForm(AuthenticationForm):
     username = forms.CharField(
         label='Логин',
-        max_length=155
+        max_length=150
     )
     password = forms.CharField(
         label='Пароль',
@@ -119,7 +120,7 @@ class LoginForm(AuthenticationForm):
 
     error_messages = {
         'invalid_login': 'Неверный логин или пароль',
-        'inactive': 'Учётная запись деактивирована. Подтвердите сначала свою почту'
+        'inactive': 'Учётная запись отключена'
     }
 
     def __init__(self, request=None, *args, **kwargs):

@@ -23,7 +23,7 @@ def register_view(request):
 
 def login_view(request):
     if request.user.is_authenticated:
-        return redirect('/')
+        return redirect('home')
 
     if request.method == 'POST':
         form = LoginForm(request, data=request.POST)
