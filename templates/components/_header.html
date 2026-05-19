@@ -1,13 +1,13 @@
 <header class="header">
     <div class="container">
         <nav class="navbar">
-            <a class="navbar-brand">
+            <a class="navbar-brand" href="{% url 'home' %}">
                 <span class="brand-mark">S</span>
                 <span>Сицилия</span>
             </a>
 
             <div class="navbar-menu">
-                <a href=>Главная</a>
+                <a href="{% url 'home' %}">Главная</a>
                 <a href="#menu">Меню</a>
                 <a href="#about">О нас</a>
                 <a href="#contacts">Контакты</a>
@@ -20,6 +20,9 @@
                         {% csrf_token %}
                         <button class="text-danger" type="submit">Выйти</button>
                     </form>
+                {% else %}
+                    <a href="{% url 'login' %}">Войти</a>
+                    <a href="{% url 'register' %}">Регистрация</a>
                 {% endif %}
             </div>
         </nav>
